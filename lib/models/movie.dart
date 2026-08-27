@@ -36,4 +36,8 @@ class Movie {
       'release_date': releaseDate,
     };
   }
+
+  Object? operator [](String other) {
+    return null;
+  }
 }
