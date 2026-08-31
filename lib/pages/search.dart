@@ -23,6 +23,7 @@ class _SearchPageState extends State<SearchPage> {
   final Map<int, String> _movieGenres = const {
     28: 'Action',
     12: 'Adventure',
+
     16: 'Animation',
     35: 'Comedy',
     80: 'Crime',
@@ -88,8 +89,7 @@ class _SearchPageState extends State<SearchPage> {
             controller: _searchController,
             onChanged: (query) {
               setState(() {
-                _selectedGenreId =
-                    null; // Unselect genre chip jika user mengetik
+                _selectedGenreId = null;
               });
               if (query.isEmpty) {
                 p.search('a');

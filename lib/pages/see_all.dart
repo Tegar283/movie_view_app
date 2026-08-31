@@ -29,6 +29,8 @@ class _SeeAllPageState extends State<SeeAllPage> {
 
   bool get isPopular => widget.title.toLowerCase().contains('popular');
 
+  bool get isNowPlaying => widget.title.toLowerCase().contains('now playing');
+
   @override
   void initState() {
     super.initState();
@@ -40,11 +42,17 @@ class _SeeAllPageState extends State<SeeAllPage> {
 
     if (_scrollController.position.pixels >=
         _scrollController.position.maxScrollExtent - 200) {
-      if (isPopular) {
-        final p = context.read<MovieProvider>();
+      final p = context.read<MovieProvider>();
 
+      if (isPopular) {
         if (!p.isLoadingMorePopular && p.hasMorePopular) {
           p.loadMorePopular();
+        }
+      }
+
+      if (isNowPlaying) {
+        if (!p.isLoadingMoreNowPlaying && p.hasMoreNowPlaying) {
+          p.loadMoreNowPlaying();
         }
       }
     }
@@ -75,9 +83,17 @@ class _SeeAllPageState extends State<SeeAllPage> {
   Widget build(BuildContext context) {
     final p = context.watch<MovieProvider>();
 
-    final movieList = isPopular ? p.popular : widget.movies;
+    final movieList = isPopular
+        ? p.popular
+        : isNowPlaying
+        ? p.nowPlaying
+        : widget.movies;
 
-    final isLoadingMore = isPopular && p.isLoadingMorePopular;
+    final isLoadingMore = isPopular
+        ? p.isLoadingMorePopular
+        : isNowPlaying
+        ? p.isLoadingMoreNowPlaying
+        : false;
 
     final showSkeleton = _isRefreshing || (p.isLoading && movieList.isEmpty);
 
@@ -145,7 +161,7 @@ class _SeeAllPageState extends State<SeeAllPage> {
                           width: double.infinity,
                           height: double.infinity,
                           fit: BoxFit.cover,
-                          errorBuilder: (_, __, ___) {
+                          errorBuilder: (_, _, _) {
                             return _buildPlaceholder();
                           },
                         )

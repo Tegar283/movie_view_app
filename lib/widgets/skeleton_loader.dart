@@ -16,7 +16,7 @@ class SkeletonMovieCard extends StatelessWidget {
           Expanded(
             child: Container(
               decoration: BoxDecoration(
-                color: Colors.white.withOpacity(opacity),
+                color: Colors.white.withValues(alpha: opacity),
                 borderRadius: BorderRadius.circular(14),
               ),
             ),
@@ -26,7 +26,7 @@ class SkeletonMovieCard extends StatelessWidget {
             height: 14,
             width: 110,
             decoration: BoxDecoration(
-              color: Colors.white.withOpacity(opacity),
+              color: Colors.white.withValues(alpha: opacity),
               borderRadius: BorderRadius.circular(4),
             ),
           ),
@@ -35,7 +35,7 @@ class SkeletonMovieCard extends StatelessWidget {
             height: 10,
             width: 50,
             decoration: BoxDecoration(
-              color: Colors.white.withOpacity(opacity),
+              color: Colors.white.withValues(alpha: opacity),
               borderRadius: BorderRadius.circular(4),
             ),
           ),
@@ -104,7 +104,7 @@ class _SkeletonHomeBodyState extends State<SkeletonHomeBody>
       height: 250,
       margin: const EdgeInsets.symmetric(horizontal: 16),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(opacity),
+        color: Colors.white.withValues(alpha: opacity),
         borderRadius: BorderRadius.circular(22),
       ),
     );
@@ -123,7 +123,7 @@ class _SkeletonHomeBodyState extends State<SkeletonHomeBody>
                 height: 20,
                 width: 120,
                 decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(opacity),
+                  color: Colors.white.withValues(alpha: opacity),
                   borderRadius: BorderRadius.circular(5),
                 ),
               ),
@@ -131,7 +131,7 @@ class _SkeletonHomeBodyState extends State<SkeletonHomeBody>
                 height: 14,
                 width: 65,
                 decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(opacity),
+                  color: Colors.white.withValues(alpha: opacity),
                   borderRadius: BorderRadius.circular(5),
                 ),
               ),
@@ -146,7 +146,7 @@ class _SkeletonHomeBodyState extends State<SkeletonHomeBody>
               scrollDirection: Axis.horizontal,
               physics: const NeverScrollableScrollPhysics(),
               itemCount: 4,
-              itemBuilder: (_, __) {
+              itemBuilder: (_, _) {
                 return SkeletonMovieCard(opacity: opacity);
               },
             ),
@@ -201,14 +201,14 @@ class _SkeletonSearchState extends State<SkeletonSearch>
             crossAxisSpacing: 10,
             mainAxisSpacing: 12,
           ),
-          itemBuilder: (_, __) {
+          itemBuilder: (_, _) {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Expanded(
                   child: Container(
                     decoration: BoxDecoration(
-                      color: Colors.white.withOpacity(opacity),
+                      color: Colors.white.withValues(alpha: opacity),
                       borderRadius: BorderRadius.circular(12),
                     ),
                   ),
@@ -218,7 +218,7 @@ class _SkeletonSearchState extends State<SkeletonSearch>
                   height: 10,
                   width: double.infinity,
                   decoration: BoxDecoration(
-                    color: Colors.white.withOpacity(opacity),
+                    color: Colors.white.withValues(alpha: opacity),
                     borderRadius: BorderRadius.circular(4),
                   ),
                 ),
@@ -227,7 +227,7 @@ class _SkeletonSearchState extends State<SkeletonSearch>
                   height: 10,
                   width: 55,
                   decoration: BoxDecoration(
-                    color: Colors.white.withOpacity(opacity),
+                    color: Colors.white.withValues(alpha: opacity),
                     borderRadius: BorderRadius.circular(4),
                   ),
                 ),
@@ -321,7 +321,7 @@ class _SkeletonDetailState extends State<SkeletonDetail>
               child: ListView.builder(
                 scrollDirection: Axis.horizontal,
                 itemCount: 5,
-                itemBuilder: (_, __) {
+                itemBuilder: (_, _) {
                   return Container(
                     width: 90,
                     margin: const EdgeInsets.only(right: 12),
@@ -330,7 +330,7 @@ class _SkeletonDetailState extends State<SkeletonDetail>
                         Expanded(
                           child: Container(
                             decoration: BoxDecoration(
-                              color: Colors.white.withOpacity(opacity),
+                              color: Colors.white.withValues(alpha: opacity),
                               borderRadius: BorderRadius.circular(8),
                             ),
                           ),
@@ -354,7 +354,7 @@ class _SkeletonDetailState extends State<SkeletonDetail>
       width: width,
       height: height,
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(opacity),
+        color: Colors.white.withValues(alpha: opacity),
         borderRadius: BorderRadius.circular(6),
       ),
     );
@@ -404,14 +404,14 @@ class _SkeletonFavoriteState extends State<SkeletonFavorite>
             crossAxisSpacing: 12,
             mainAxisSpacing: 12,
           ),
-          itemBuilder: (_, __) {
+          itemBuilder: (_, _) {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Expanded(
                   child: Container(
                     decoration: BoxDecoration(
-                      color: Colors.white.withOpacity(opacity),
+                      color: Colors.white.withValues(alpha: opacity),
                       borderRadius: BorderRadius.circular(12),
                     ),
                   ),
@@ -421,7 +421,7 @@ class _SkeletonFavoriteState extends State<SkeletonFavorite>
                   height: 14,
                   width: 130,
                   decoration: BoxDecoration(
-                    color: Colors.white.withOpacity(opacity),
+                    color: Colors.white.withValues(alpha: opacity),
                     borderRadius: BorderRadius.circular(5),
                   ),
                 ),
@@ -430,7 +430,7 @@ class _SkeletonFavoriteState extends State<SkeletonFavorite>
                   height: 12,
                   width: 55,
                   decoration: BoxDecoration(
-                    color: Colors.white.withOpacity(opacity),
+                    color: Colors.white.withValues(alpha: opacity),
                     borderRadius: BorderRadius.circular(5),
                   ),
                 ),
@@ -474,7 +474,7 @@ class _SkeletonSeeAllState extends State<SkeletonSeeAll>
   Widget build(BuildContext context) {
     return AnimatedBuilder(
       animation: _controller,
-      builder: (_, __) {
+      builder: (_, _) {
         final opacity = 0.15 + (_controller.value * 0.25);
 
         return GridView.builder(
@@ -487,14 +487,14 @@ class _SkeletonSeeAllState extends State<SkeletonSeeAll>
             crossAxisSpacing: 14,
             mainAxisSpacing: 14,
           ),
-          itemBuilder: (_, __) {
+          itemBuilder: (_, _) {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Expanded(
                   child: Container(
                     decoration: BoxDecoration(
-                      color: Colors.white.withOpacity(opacity),
+                      color: Colors.white.withValues(alpha: opacity),
                       borderRadius: BorderRadius.circular(14),
                     ),
                   ),
@@ -504,7 +504,7 @@ class _SkeletonSeeAllState extends State<SkeletonSeeAll>
                   height: 13,
                   width: double.infinity,
                   decoration: BoxDecoration(
-                    color: Colors.white.withOpacity(opacity),
+                    color: Colors.white.withValues(alpha: opacity),
                     borderRadius: BorderRadius.circular(4),
                   ),
                 ),
@@ -513,7 +513,7 @@ class _SkeletonSeeAllState extends State<SkeletonSeeAll>
                   height: 10,
                   width: 55,
                   decoration: BoxDecoration(
-                    color: Colors.white.withOpacity(opacity),
+                    color: Colors.white.withValues(alpha: opacity),
                     borderRadius: BorderRadius.circular(4),
                   ),
                 ),

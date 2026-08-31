@@ -24,6 +24,7 @@ class _TopRatedRankingPageState extends State<TopRatedRankingPage>
     with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   bool _isRefreshing = false;
+  final ScrollController _scrollController = ScrollController();
 
   @override
   void initState() {
@@ -31,14 +32,31 @@ class _TopRatedRankingPageState extends State<TopRatedRankingPage>
 
     _controller = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 900),
+      duration: const Duration(milliseconds: 500),
     )..repeat(reverse: true);
+
+    _scrollController.addListener(_onScroll);
   }
 
   @override
   void dispose() {
     _controller.dispose();
+    _scrollController.dispose();
     super.dispose();
+  }
+
+  void _onScroll() {
+    if (!_scrollController.hasClients) return;
+
+    final position = _scrollController.position;
+
+    if (position.pixels >= position.maxScrollExtent - 200) {
+      final provider = context.read<MovieProvider>();
+
+      if (!provider.isLoadingMoreTopRated && provider.hasMoreTopRated) {
+        provider.loadMoreTopRated();
+      }
+    }
   }
 
   Color _getRankColor(int rank) {
@@ -104,13 +122,24 @@ class _TopRatedRankingPageState extends State<TopRatedRankingPage>
                 ],
               )
             : ListView.builder(
+                controller: _scrollController,
                 physics: const AlwaysScrollableScrollPhysics(),
                 padding: const EdgeInsets.symmetric(
                   horizontal: 16,
                   vertical: 8,
                 ),
-                itemCount: movies.length,
+                itemCount:
+                    movies.length + (provider.isLoadingMoreTopRated ? 1 : 0),
                 itemBuilder: (context, index) {
+                  if (index == movies.length) {
+                    return const Padding(
+                      padding: EdgeInsets.symmetric(vertical: 16),
+                      child: Center(
+                        child: CircularProgressIndicator(color: primary),
+                      ),
+                    );
+                  }
+
                   final movie = movies[index];
                   final rank = index + 1;
                   final rankColor = _getRankColor(rank);
@@ -125,14 +154,14 @@ class _TopRatedRankingPageState extends State<TopRatedRankingPage>
   Widget _buildSkeleton() {
     return AnimatedBuilder(
       animation: _controller,
-      builder: (_, __) {
+      builder: (_, _) {
         final opacity = 0.15 + (_controller.value * 0.25);
 
         return ListView.builder(
           physics: const AlwaysScrollableScrollPhysics(),
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
           itemCount: 6,
-          itemBuilder: (_, __) {
+          itemBuilder: (_, _) {
             return Container(
               height: 100,
               margin: const EdgeInsets.only(bottom: 12),
@@ -147,7 +176,7 @@ class _TopRatedRankingPageState extends State<TopRatedRankingPage>
                     width: 38,
                     height: 38,
                     decoration: BoxDecoration(
-                      color: Colors.white.withOpacity(opacity),
+                      color: Colors.white.withValues(alpha: opacity),
                       shape: BoxShape.circle,
                     ),
                   ),
@@ -156,7 +185,7 @@ class _TopRatedRankingPageState extends State<TopRatedRankingPage>
                     width: 55,
                     height: 80,
                     decoration: BoxDecoration(
-                      color: Colors.white.withOpacity(opacity),
+                      color: Colors.white.withValues(alpha: opacity),
                       borderRadius: BorderRadius.circular(8),
                     ),
                   ),
@@ -170,7 +199,7 @@ class _TopRatedRankingPageState extends State<TopRatedRankingPage>
                           height: 15,
                           width: double.infinity,
                           decoration: BoxDecoration(
-                            color: Colors.white.withOpacity(opacity),
+                            color: Colors.white.withValues(alpha: opacity),
                             borderRadius: BorderRadius.circular(4),
                           ),
                         ),
@@ -179,7 +208,7 @@ class _TopRatedRankingPageState extends State<TopRatedRankingPage>
                           height: 11,
                           width: 60,
                           decoration: BoxDecoration(
-                            color: Colors.white.withOpacity(opacity),
+                            color: Colors.white.withValues(alpha: opacity),
                             borderRadius: BorderRadius.circular(4),
                           ),
                         ),
@@ -191,7 +220,7 @@ class _TopRatedRankingPageState extends State<TopRatedRankingPage>
                     width: 55,
                     height: 30,
                     decoration: BoxDecoration(
-                      color: Colors.white.withOpacity(opacity),
+                      color: Colors.white.withValues(alpha: opacity),
                       borderRadius: BorderRadius.circular(12),
                     ),
                   ),
@@ -259,7 +288,7 @@ class _TopRatedRankingPageState extends State<TopRatedRankingPage>
                         width: 55,
                         height: 80,
                         fit: BoxFit.cover,
-                        errorBuilder: (_, __, ___) => _buildPosterPlaceholder(),
+                        errorBuilder: (_, _, _) => _buildPosterPlaceholder(),
                       )
                     : _buildPosterPlaceholder(),
               ),

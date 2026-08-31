@@ -35,11 +35,25 @@ class FavoriteProvider extends ChangeNotifier {
       favorites.add(movie);
     }
 
+    await _saveFavorites(prefs);
+
+    notifyListeners();
+  }
+
+  Future<void> deleteFavorites(Set<int> ids) async {
+    final prefs = await SharedPreferences.getInstance();
+
+    favorites.removeWhere((movie) => ids.contains(movie.id));
+
+    await _saveFavorites(prefs);
+
+    notifyListeners();
+  }
+
+  Future<void> _saveFavorites(SharedPreferences prefs) async {
     await prefs.setStringList(
       'favorites',
       favorites.map((movie) => jsonEncode(movie.toJson())).toList(),
     );
-
-    notifyListeners();
   }
 }

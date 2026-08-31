@@ -5,6 +5,8 @@ class Movie {
   final String posterPath;
   final double rating;
   final String releaseDate;
+  final int voteCount;
+  final double popularity;
 
   Movie({
     required this.id,
@@ -13,6 +15,8 @@ class Movie {
     required this.posterPath,
     required this.rating,
     required this.releaseDate,
+    required this.popularity,
+    this.voteCount = 0,
   });
 
   factory Movie.fromJson(Map<String, dynamic> json) {
@@ -23,6 +27,8 @@ class Movie {
       posterPath: json['poster_path'] ?? '',
       rating: (json['vote_average'] ?? 0).toDouble(),
       releaseDate: json['release_date'] ?? '',
+      voteCount: json['vote_count'] ?? 0,
+      popularity: (json['popularity'] ?? 0).toDouble(),
     );
   }
 
@@ -34,6 +40,8 @@ class Movie {
       'poster_path': posterPath,
       'vote_average': rating,
       'release_date': releaseDate,
+      'vote_count': voteCount,
+      'popularity': popularity,
     };
   }
 

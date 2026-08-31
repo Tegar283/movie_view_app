@@ -95,7 +95,7 @@ class _HomePageState extends State<HomePage> {
                 Container(
                   margin: const EdgeInsets.only(right: 16),
                   decoration: BoxDecoration(
-                    color: Colors.white.withOpacity(0.15),
+                    color: Colors.white.withValues(alpha: 0.15),
                     borderRadius: BorderRadius.circular(14),
                   ),
                   child: IconButton(
@@ -522,14 +522,14 @@ class _HomePageState extends State<HomePage> {
               ? ListView.builder(
                   scrollDirection: Axis.horizontal,
                   itemCount: 3,
-                  itemBuilder: (_, __) {
+                  itemBuilder: (_, _) {
                     return const SkeletonMovieCard(opacity: 0.3);
                   },
                 )
               : ListView.builder(
                   scrollDirection: Axis.horizontal,
                   itemCount: movies.length,
-                  itemBuilder: (_, i) => _movieCard(movies[i]),
+                  itemBuilder: (_, i) => _comingSoonCard(movies[i]),
                 ),
         ),
         const SizedBox(height: 20),
@@ -599,6 +599,72 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
+  Widget _comingSoonCard(Movie movie) {
+    return GestureDetector(
+      onTap: () => Navigator.push(
+        context,
+        MaterialPageRoute(builder: (_) => DetailPage(movie: movie)),
+      ),
+      child: Container(
+        width: 155,
+        margin: const EdgeInsets.only(right: 14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: Stack(
+                children: [
+                  Hero(
+                    tag: 'coming_${movie.id}',
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(14),
+                      child: Image.network(
+                        'https://image.tmdb.org/t/p/w500${movie.posterPath}',
+                        width: double.infinity,
+                        fit: BoxFit.cover,
+                        errorBuilder: (_, _, _) => Container(
+                          color: cardBg,
+                          child: const Center(
+                            child: Icon(
+                              Icons.movie_outlined,
+                              color: Colors.white38,
+                              size: 40,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                  Positioned(
+                    top: 8,
+                    right: 8,
+                    child: _viewCount(movie.popularity),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              movie.title,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(
+                color: Colors.white,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            Text(
+              movie.releaseDate.length >= 4
+                  ? movie.releaseDate.substring(0, 4)
+                  : 'Unknown',
+              style: const TextStyle(color: secondary, fontSize: 12),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   Widget _rating(double value) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 4),
@@ -622,4 +688,39 @@ class _HomePageState extends State<HomePage> {
       ),
     );
   }
+}
+
+Widget _viewCount(double popularity) {
+  String value;
+
+  if (popularity >= 1000000) {
+    value = '${(popularity / 1000000).toStringAsFixed(1)}M';
+  } else if (popularity >= 1000) {
+    value = '${(popularity / 1000).toStringAsFixed(1)}K';
+  } else {
+    value = popularity.toStringAsFixed(0);
+  }
+
+  return Container(
+    padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
+    decoration: BoxDecoration(
+      color: Colors.black.withValues(alpha: 0.75),
+      borderRadius: BorderRadius.circular(20),
+    ),
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const Icon(Icons.visibility_rounded, color: Colors.white, size: 15),
+        const SizedBox(width: 4),
+        Text(
+          value,
+          style: const TextStyle(
+            color: Colors.white,
+            fontSize: 12,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+      ],
+    ),
+  );
 }
